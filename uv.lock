@@ -230,7 +230,7 @@ wheels = [
 ]
 
 [[package]]
-name = "gpt2-base"
+name = "gpt2-large-sft"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [

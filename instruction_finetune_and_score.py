@@ -84,10 +84,12 @@ index = len(existing) + 1
 
 save_path = os.path.join(
     save_dir,
-    f"gpt2_large_{date_str}_{index:03d}_sft.pt"
+    f"gpt2_large_{date_str}_{index:03d}_sft_fp16.pt"
 )
 print("Saving weights at", save_path)
-torch.save(model.state_dict(), save_path)
+state = {k: v.half() for k, v in model.state_dict().items()}
+torch.save(state, save_path)
+
 
 print("\nGenerating and saving responses to test dataset:\n")
 for i, entry in tqdm(enumerate(test_data), total=len(test_data)):

@@ -4,7 +4,7 @@ from queue import Queue, Empty
 import torch
 
 from utils import get_completion_stream
-from main import model
+from instruct_model import model
 
 
 class ChatInterface:
